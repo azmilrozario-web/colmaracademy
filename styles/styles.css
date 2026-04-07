@@ -1,31 +1,279 @@
 /* TODO */
+/* TODO Variables for colors */
 
 /* Reset CSS */
 /* Universal selector (*) targets every element (regardless tag, class, ID) */
 
-/* TODO */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    /* outline: 1px dashed #ccc; */
+}
+
+:root {
+    --white: #fff;
+    --main-link-color: #484848;
+    --secondary-link-color: #3434c6;
+}
+
+html {
+    /* Set base font size for the document */
+    font-size: 16px;
+    /* Use border-box so padding and borders are included in element size */
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--white);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: [full-start] 0.6fr [center-end center-start] 0.4fr [full-end];
+    /*Define three columns: left (0.6fr), right (0.4fr), and full width (for mobile) */
+    grid-template-rows: repeat(6, min-content);
+    /* Define six rows that adjust to content height */
+}
+
 
 /** Start of Desktop Section **/
 /** ************************ **/
 
 /* Set up the navbar for the desktop */
+nav {
+    display: flex;
+    /* Use flexbox to layout logo and nav links */
+    grid-column: full-start / full-end;
+    /* Span the full width of the container */
+    justify-content: space-between;
+    /* Space out logo and nav links */
+    height: 4rem;
+    /* Set a fixed height for the navbar */
+    background-color: var(--white);
+    /* Set background color for the navbar */
 
+}
+
+nav ul {
+    display: flex;
+    /* Use flexbox to layout nav items horizontally */
+    list-style: none;
+    /* Remove default list styling */
+}
+
+nav ul li {
+    align-content: center;
+    /* Vertically center nav items */
+    padding-right: 1rem;
+    /* Add spacing between nav items */
+}
+
+nav ul li:last-child {
+    padding-right: 1.5rem;
+    /* Remove right padding from the last nav item */
+}
+
+nav ul li a {
+    font-size: 0.75rem;
+    /* Set font size for nav links */
+}
+
+nav>a {
+    display: flex;
+    /* Use flexbox to layout logo */
+    align-items: center;
+    /* Vertically center logo */
+}
 
 /* Set up logo styles */
+.logo {
+    height: 3rem;
+    /* Set a fixed height for the logo */
+    margin-left: 1.5rem;
+    /* Add left margin to position logo away from the edge */
+}
 
+nav a span {
+    text-transform: uppercase;
+    line-height: 2rem;
+}
+
+nav a span:first-of-type {
+    font-weight: bold;
+    color: var(--main-link-color);
+}
+
+nav a span:last-of-type {
+    font-weight: lighter;
+    color: #aaa;
+}
 
 /* Set up navigation links' styles */
-
+/* TODO Create hover effects */
 
 /* Set up header area */
+header {
+    display: flex;
+    /* Use flexbox to layout header content */
+    align-items: center;
+    /* Vertically center header content */
+    justify-content: center;
+    /* Horizontally center header content */
+    background-color: #d8d8d8;
+    /* Set background color for the header */
+}
 
+.imgcontainer {
+    padding: 2rem 1.5rem;
+    /* Add padding around the image for spacing */
+}
+
+header>img {
+    max-width: 100%;
+    /* Ensure the image scales down to fit the container */
+    height: auto;
+    /* Maintain the aspect ratio of the image */
+}
+
+header>div {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    height: 18rem;
+    padding-right: 2rem;
+}
+
+header>div>h1 {
+    font-size: xx-large;
+}
+
+header>div>h2 {
+    font-size: large;
+}
+
+header>div>a {
+    display: block;
+    padding: 0.5rem 0.5rem;
+    text-align: center;
+    background-color: var(--main-link-color);
+    color: var(--white);
+
+}
 
 /* hover effect for call to action link */
-
+/* TODO hover effect for the cta button */
 
 /* Set up practice section */
+.practice {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
 
+.practice>.imgcontainer>img {
+    max-width: 100%;
+    height: auto;
+}
 
+.practice>.practice-text {
+    padding: 0 1.5rem;
+}
+
+.practice>.practice-text>h1 {
+    font-size: xx-large;
+    padding-bottom: 1.5rem;
+}
+
+.practice>.practice-text>p {
+    font-size: small;
+    font-weight: lighter;
+}
+
+.practice>.practice-text>p>span {
+    display: block;
+    margin: 2rem 0;
+}
+
+/* Set up Events section */
+.events {
+    display: grid;
+    grid-template-rows: repeat(3, min-content);
+    border-left: 1px solid #e7e7e7;
+    ;
+}
+
+.events .events-block {
+    display: grid;
+    grid-template-columns: 0.35fr 0.65fr;
+    align-items: center;
+    border-bottom: 1px solid #e7e7e7;
+    padding: 1rem;
+}
+
+.events img {
+    max-width: 100%;
+    height: auto;
+}
+
+.events .events-text {
+    margin-left: 1rem;
+    height: 100%;
+    align-content: center;
+}
+
+.events .events-text h3 {
+    font-size: large;
+}
+
+.events .events-text p {
+    font-size: small;
+    font-weight: lighter;
+    padding: 0.5rem;
+}
+
+.events .events-text a {
+    display: block;
+    font-size: small;
+    color: var(--secondary-link-color #3434c6);
+    padding-top: 0.5rem;
+}
+
+.events .events-block:last-child {
+    background-color: #d8d8d8;
+}
+
+/* Set up footer section */
+footer {
+    grid-column: full-start/full-end;
+    display: flex;
+    justify-content: space-between;
+    padding: 1rem 1.5rem 2rem;
+    border: 1px solid #e7e7e7;
+    font-size: x-small;
+    color: var(--main-link-color);
+}
+
+footer ul {
+    display: flex;
+    list-style: none;
+}
+
+footer ul li {
+    margin-right: 0.5rem;
+
+}
+
+/* TODO setting the hover effect for terms and privacy */
+/* TODO set paragraph text */
+/* TODO set the unordered list of links */
 /* Hide events mobile */
 
 
@@ -39,10 +287,7 @@
 /** *********************** **/
 
 /* if the width of screen is 640px and below (aka 40rem x 16px) */
-@media screen and (max-width: 40rem ) {
-    
-
-}
+@media screen and (max-width: 40rem) {}
 
 /* *********************** */
 /** End of Mobile Section **/
